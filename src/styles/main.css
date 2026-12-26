@@ -41,9 +41,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .rail-brand { display: flex; flex-direction: column; gap: 4px; }
 .rail-brand strong { font-size: 15px; font-weight: 600; letter-spacing: -.012em; }
 .rail-brand span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
   font-size: 12.5px;
   color: var(--muted);
 }
@@ -132,23 +129,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .hero { padding: 4px 0 44px; scroll-margin-top: 48px; }
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-size: 13px;
   color: var(--muted);
   margin-bottom: 16px;
 }
-.dot {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--sage);
-  position: relative;
-  flex: none;
-}
-.dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--sage);
-  animation: ping 2.8s ease-out infinite;
-}
-@keyframes ping { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .hero h1 {
   font-family: var(--serif);
   font-weight: 400;
