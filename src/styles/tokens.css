@@ -1,0 +1,39 @@
+:root {
+  --paper: #faf9f6;
+  --raised: #fffefc;
+  --ink: #161614;
+  --soft: #3d3c38;
+  --muted: #6f6d66;
+  --line: rgba(0, 0, 0, .08);
+  --line-2: rgba(0, 0, 0, .16);
+  --tint: rgba(22, 22, 20, .045);
+  --tint-2: rgba(22, 22, 20, .09);
+  --live: #4d7c57;
+  --add: #5c8a66;
+  --del: #b0695c;
+  --scrim: rgba(40, 38, 32, .22);
+  --shadow: 0 1px 2px rgba(40, 36, 24, .05), 0 12px 40px -8px rgba(40, 36, 24, .16);
+  --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --spring: cubic-bezier(.2, .85, .25, 1);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0e0e10;
+  --raised: #151517;
+  --ink: #ecebe6;
+  --soft: #c9c8c2;
+  --muted: #97958d;
+  --line: rgba(255, 255, 255, .09);
+  --line-2: rgba(255, 255, 255, .18);
+  --tint: rgba(255, 255, 255, .05);
+  --tint-2: rgba(255, 255, 255, .1);
+  --live: #7fb08a;
+  --add: #7fae89;
+  --del: #cf8a7c;
+  --scrim: rgba(0, 0, 0, .55);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 16px 48px -8px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}

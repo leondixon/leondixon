@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leon Dixon — Product Engineer</title>
+  <meta name="description" content="Leon Dixon, product engineer building Roger — a desktop workspace for running coding agents in orbit." />
+  <meta property="og:title" content="Leon Dixon — Product Engineer" />
+  <meta property="og:description" content="Product engineer working the whole way down — from Rust runtimes and agent worktrees to how software feels in the hand." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <div id="page" class="page">
+    <header class="top">
+      <div>
+        <h1 id="siteName">Leon Dixon</h1>
+        <div class="status"><span class="dot"></span><span id="siteStatus">Currently building Roger</span></div>
+      </div>
+      <div class="tools">
+        <button class="tool" id="theme" aria-label="Switch to dark mode" title="Theme (T)">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+          </svg>
+        </button>
+        <button class="tool" id="openPal" aria-label="Open command palette"><kbd data-k="mod">⌘K</kbd></button>
+      </div>
+    </header>
+
+    <main>
+      <p class="bio" id="siteBio"></p>
+
+      <nav class="ix" id="siteIndex" aria-label="Index">
+        <section>
+          <h2 class="h">Building</h2>
+          <ul id="ixWork"></ul>
+        </section>
+        <section>
+          <h2 class="h">Craft</h2>
+          <ul id="ixCraft"></ul>
+        </section>
+        <section id="ixWriteCol" hidden>
+          <h2 class="h">Writing</h2>
+          <ul id="ixWrite"></ul>
+        </section>
+      </nav>
+
+      <section class="craft">
+        <h2 class="h">Craft artifacts</h2>
+
+        <article class="demo" id="tabs">
+          <h3>Tabs and a drawer</h3>
+          <p>Switch tabs quickly, or catch the drawer halfway. The spring you tune here is the one moving the underline, the height and the drawer.</p>
+          <div class="frame" id="tframe">
+            <div class="tabbar">
+              <div class="tabs" role="tablist" aria-label="Spring demo">
+                <button class="tab" role="tab" id="tb0" aria-controls="pn0">Spring</button>
+                <button class="tab" role="tab" id="tb1" aria-controls="pn1">Interrupt</button>
+                <button class="tab" role="tab" id="tb2" aria-controls="pn2">Source</button>
+              </div>
+              <button class="txt" id="openDrawer">Open drawer</button>
+              <span class="bar" id="bar"></span>
+            </div>
+            <div class="panels" id="panels">
+              <div class="panel" role="tabpanel" id="pn0" aria-labelledby="tb0">
+                <div class="sp">
+                  <div>
+                    <label class="row"><span>Stiffness</span><output id="ko"></output><input id="k" type="range" min="80" max="900" step="10" value="420" /></label>
+                    <label class="row"><span>Damping</span><output id="co"></output><input id="c" type="range" min="8" max="60" step="1" value="34" /></label>
+                    <label class="check"><input type="checkbox" id="slow" />Slow motion</label>
+                  </div>
+                  <svg viewBox="0 0 270 150" role="img" aria-label="Response curve of the current spring">
+                    <path d="M0 40H270" stroke="var(--line-2)" stroke-dasharray="2 4" />
+                    <path d="M0 140H270" stroke="var(--line)" />
+                    <path id="curve" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="panel" role="tabpanel" id="pn1" aria-labelledby="tb1">
+                <button class="track" id="track" aria-label="Move the dot. Arrow keys nudge the target.">
+                  <span class="goal" id="goal"></span>
+                  <span class="ball" id="ball"></span>
+                </button>
+                <p class="note" style="margin-top:8px">Click along the line, then click again before the dot arrives. It turns around without stopping first.</p>
+              </div>
+              <div class="panel" role="tabpanel" id="pn2" aria-labelledby="tb2">
+<pre tabindex="0" aria-label="Spring source"><i>// runs in 1/240 s steps, inside one shared frame loop</i>
+step(dt) {
+  const pull = -this.k * (this.x - this.target);
+  const drag = -this.c * this.v;
+  this.v += (pull + drag) * dt;
+  this.x += this.v * dt;
+}
+
+<i>// a new target never touches x or v</i>
+to(target, v = this.v) {
+  this.target = target;
+  this.v = v;
+  wake(this);
+}</pre>
+              </div>
+            </div>
+            <div class="veil" id="veil"></div>
+            <div class="drawer" id="drawer" role="region" aria-label="Drawer">
+              <span class="grab"></span>
+              <p><strong>Flick it down, then catch it</strong>Your release speed becomes the spring’s starting speed, so a hard throw leaves faster than a gentle one.</p>
+              <div class="foot"><output id="vel">Not thrown yet</output><button class="txt" id="closeDrawer">Close</button></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo" id="keys">
+          <h3>Keyboard explorer</h3>
+          <p>These shortcuts work across the whole page. Move with <em>j</em> and <em>k</em>, open a row to read why the binding exists.</p>
+          <div class="frame">
+            <div class="keys-list" id="klist"></div>
+            <div class="kfoot">
+              <button class="key" data-press="j" data-k="j" aria-label="Press J, next">J</button>
+              <button class="key" data-press="k" data-k="k" aria-label="Press K, previous">K</button>
+              <button class="key" data-press="Enter" data-k="Enter" aria-label="Press Enter, open">↵</button>
+              <button class="key" data-press="Escape" data-k="Escape" aria-label="Press Escape, close">Esc</button>
+              <button class="key" data-press="mod" data-k="mod" aria-label="Open command palette">⌘K</button>
+              <output id="lat">Press a key</output>
+            </div>
+          </div>
+        </article>
+
+        <article class="demo" id="polish">
+          <h3>Before and after</h3>
+          <p>The same markup twice. Press play in each and watch the glyph, the corners and the timer.</p>
+          <div class="frame">
+            <div class="ptop">
+              <div class="seg" id="seg" data-v="polished" role="group" aria-label="Card styling">
+                <button aria-pressed="false" data-v="raw">Default</button><button aria-pressed="true" data-v="polished">Polished</button>
+              </div>
+              <label class="check"><input type="checkbox" id="guides" />Guides</label>
+            </div>
+            <div class="stage polished" id="stage">
+              <div class="pcard">
+                <svg class="thumb" viewBox="0 0 56 56" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-width="1.25">
+                    <circle cx="28" cy="28" r="5" fill="currentColor" />
+                    <ellipse cx="28" cy="28" rx="19" ry="8" transform="rotate(-28 28 28)" />
+                    <ellipse cx="28" cy="28" rx="19" ry="8" transform="rotate(32 28 28)" opacity=".45" />
+                  </g>
+                </svg>
+                <div class="t">
+                  <div class="t1">Roger walkthrough</div>
+                  <div class="t2"><span id="tm">0:00.0</span> of 0:30.0</div>
+                </div>
+                <button class="play" id="play" aria-label="Play">
+                  <svg class="g-play" width="12" height="14" viewBox="0 0 12 14" overflow="visible">
+                    <path d="M0 0L12 7L0 14Z" fill="currentColor" />
+                    <circle class="mass" cx="4" cy="7" r="1.75" />
+                  </svg>
+                  <svg class="g-pause hide" width="12" height="14" viewBox="0 0 12 14">
+                    <path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z" fill="currentColor" />
+                  </svg>
+                  <span class="guide"></span>
+                </button>
+                <div class="pbar"><i id="prog"></i></div>
+              </div>
+            </div>
+            <table class="spec">
+              <caption class="sr">What changes between the two cards</caption>
+              <tr><th scope="row">Play glyph</th><td>Centred by box</td><td>2 px right</td></tr>
+              <tr><th scope="row">Outer, inner radius</th><td>12, 12 px</td><td>20, 8 px</td></tr>
+              <tr><th scope="row">Timer digits</th><td>Proportional</td><td>Tabular</td></tr>
+              <tr><th scope="row">Press and swap</th><td>No transition</td><td>180 ms spring</td></tr>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="end">
+      Say hello at <button class="ul" id="mail"></button>, or find me on <a class="ul" id="githubLink" target="_blank" rel="noreferrer">GitHub</a>.
+      <span id="mailed" role="status"></span>
+    </footer>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rt" inert>
+    <div class="rbar" id="rbar">
+      <span class="grab"></span>
+      <button class="rbtn sp0" id="rclose">Close <kbd data-k="Escape">Esc</kbd></button>
+      <button class="rbtn" id="rprev" aria-label="Previous">Previous <kbd data-k="k">K</kbd></button>
+      <button class="rbtn" id="rnext" aria-label="Next">Next <kbd data-k="j">J</kbd></button>
+    </div>
+    <div class="scroll" id="scroll" tabindex="-1">
+      <article class="art" id="art"></article>
+    </div>
+  </div>
+
+  <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette" inert>
+    <div class="pbox">
+      <input id="q" type="text" placeholder="Search work, craft and actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="plist" aria-autocomplete="list" aria-label="Search" />
+      <div class="plist" id="plist" role="listbox" aria-label="Results"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
