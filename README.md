@@ -1,18 +1,18 @@
-# Leon Dixon
+# leondixon
 
-Product engineer working the whole way down — from Rust runtimes and agent worktrees to how software feels in the hand.
+Personal portfolio site for Leon Dixon, Senior Product Engineer in Manchester.
 
-### Currently building
-- **[Roger](https://github.com/leondixon/roger)** — Your coding agents, in orbit. Desktop app for running Claude Code and Antigravity agents in isolated git worktrees (`Rust · Svelte 5 · Electron`).
-
----
-
-### Local development
+## Development
 
 ```bash
 bun install
 bun run dev
+```
+
+## Production build & typecheck
+
+```bash
 bun run build
 ```
 
-Edit bio, links, projects, or future essays in [`src/data/content.ts`](src/data/content.ts). Adding entries to `WRITING` automatically enables the third `Writing` column in the index.
+Static output is emitted to `dist/` and configured for zero-config Vercel deployments via `vercel.json`.

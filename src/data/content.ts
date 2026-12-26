@@ -1,79 +1,107 @@
-export interface DocEntry {
-  id: string;
-  kind: 'Work' | 'Writing';
+export interface LoopStep {
+  angle: number;
+  label: string;
+  text: string;
+}
+
+export interface FlowCase {
+  name: string;
+  safe: boolean;
+  text: string;
+}
+
+export interface BuildNote {
   title: string;
-  sub: string;
   meta: string;
-  lede: string;
-  repoUrl?: string;
-  repoLabel?: string;
-  body: string;
+  link?: { label: string; href: string };
+  html: string;
 }
 
-export interface CraftLink {
-  id: string;
-  title: string;
-  sub: string;
-  words: string;
-}
-
-export const SITE = {
-  name: 'Leon Dixon',
-  status: 'Currently building Roger',
-  email: 'me@leondixon.com',
-  githubUrl: 'https://github.com/leondixon',
-  githubHandle: 'leondixon',
-  bioHtml:
-    'I’m a product engineer working the whole way down, from Rust runtimes and agent worktrees to <em>how software feels in the hand</em>: quick to answer, easy to interrupt, and quiet when you’re thinking.'
-};
-
-export const PROJECTS: DocEntry[] = [
+export const LOOP_STEPS: LoopStep[] = [
   {
-    id: 'roger',
-    kind: 'Work',
-    title: 'Roger',
-    sub: 'Your coding agents, in orbit',
-    meta: 'Rust · Svelte 5 · Electron',
-    lede: 'A desktop app for running many coding agents at once without losing track of them.',
-    repoUrl: 'https://github.com/leondixon/roger',
-    repoLabel: 'github.com/leondixon/roger',
-    body: `<p>Running one coding agent is a conversation. Running six is a coordination problem, and most of the work moves to planning and review. Roger runs Claude Code and Antigravity agents in isolated git worktrees, and surfaces them only when there is something real for you to decide.</p>
-    <figure>
-      <div class="fig media"><img src="/media/roger-orbit.webp" alt="Roger's 2.5D orbit: repos as planets and coding agents circling them, holding up signs when they need input." loading="lazy" /></div>
-      <figcaption>Every planet is a repo. Every robot is an agent. When one needs a plan approved, a decision, permission, or a review, it holds up a sign.</figcaption>
-    </figure>
-    <h3>One card for each thing that needs you</h3>
-    <p>Instead of juggling ten terminal tabs, each pause turns into a focused card — Plan, Decision, Permission, Results, or Review. For real changes, agents write a plan first with inline open questions and companion diagrams or prototypes so you align before any code is written.</p>
-    <figure>
-      <div class="fig media"><img src="/media/roger-plan.webp" alt="A Roger Plan Card with a flow diagram and inline questions open beside the orbit." loading="lazy" /></div>
-      <figcaption>Plan Cards pair structured specs and diagrams with inline open questions, side-chat threads, and one-click worktree execution.</figcaption>
-    </figure>
-    <h3>Work you can look at, not just read</h3>
-    <p>Agents hand back live HTML mockups, diagrams, screenshots, narrated showcase videos, and risk-ranked review guides. On macOS, mockups of Roger itself can connect to a live throwaway sandbox so you can click through changes before shipping a line.</p>
-    <h3>Local-first Rust core</h3>
-    <p>Orchestration, git worktree management, Linear and Slack integrations, compute-aware video rendering, and SQLite state all live in a local Rust backend, keeping the Svelte 5 desktop UI fast and keyboard-first.</p>`
-  }
+    angle: -90,
+    label: 'Talk to users',
+    text: 'sit with customers and stakeholders first, before writing a spec or opening an editor.',
+  },
+  {
+    angle: -30,
+    label: 'Real problem',
+    text: 'separate what people asked for from the bottleneck actually slowing them down.',
+  },
+  {
+    angle: 30,
+    label: 'Domain language',
+    text: 'agree plain names shared by business and code so nothing drifts between rooms.',
+  },
+  {
+    angle: 90,
+    label: 'Design the UI',
+    text: 'sketch and prototype the interface directly with no handoff wall between design and code.',
+  },
+  {
+    angle: 150,
+    label: 'Build & ship',
+    text: 'own the vertical slice from domain contracts and tests through to an observable release.',
+  },
+  {
+    angle: 210,
+    label: 'Watch live use',
+    text: 'check real usage and feedback, then bring what you learned straight into the next loop.',
+  },
 ];
 
-export const WRITING: DocEntry[] = [];
+export const FLOW_CASES: FlowCase[] = [
+  {
+    name: 'UI copy fix',
+    safe: true,
+    text: 'reversible and easy to verify, so an agent or self-serve tool can handle it while engineers stay on harder problems.',
+  },
+  {
+    name: 'API contract',
+    safe: false,
+    text: 'hard to reverse once consumers depend on it, so it stays in human architectural review.',
+  },
+  {
+    name: 'Staging state',
+    safe: true,
+    text: 'contained and repeatable, better served by a self-serve tool than a queue for engineers.',
+  },
+  {
+    name: 'Data model',
+    safe: false,
+    text: 'shapes domain boundaries for years, so a person reviews it carefully before anything ships.',
+  },
+];
 
-export const CRAFT_ITEMS: CraftLink[] = [
-  {
-    id: 'tabs',
-    title: 'Tabs and a drawer',
-    sub: 'Springs that survive interruption',
-    words: 'spring velocity interrupt animation'
+export const BUILD_NOTES: Record<string, BuildNote> = {
+  roger: {
+    title: 'Roger',
+    meta: 'Rust · Svelte 5 · Electron',
+    link: { label: 'github.com/leondixon/roger ↗', href: 'https://github.com/leondixon/roger' },
+    html: `<p>Running one coding agent is a conversation. Running five at once is a coordination problem where most of your time moves to planning, decisions and review.</p>
+<p>Roger runs Claude Code and Antigravity agents in isolated git worktrees behind a local Rust backend. Instead of polling ten terminal tabs, every thread stays quiet until it needs a plan approved, a trade-off settled, or finished work reviewed.</p>
+<figure><img src="/media/roger-plan.webp" alt="Roger Plan Card with inline questions and diagram beside the orbit" /><figcaption>Plan Cards pair structured specs and diagrams with inline open questions and one-click worktree builds.</figcaption></figure>
+<h3>Key engineering choices</h3>
+<p>Each thread gets its own git branch and worktree, so parallel builds never collide. Agents can return live HTML mockups, diagrams, diffs, and narrated explainer videos; mockups of Roger itself connect to a throwaway live sandbox for interactive testing before merge.</p>`,
   },
-  {
-    id: 'keys',
-    title: 'Keyboard explorer',
-    sub: 'Every shortcut here, and why',
-    words: 'shortcuts focus keys'
+  'video-engine': {
+    title: 'Video Engine',
+    meta: 'Rust · Metal / wgpu · Kokoro ONNX · Blender',
+    html: `<p>Built to produce launch-quality product films from code instead of manual timeline scrubbing. 2D vector scenes and typography render on Metal via vello and skrifa, composited through a 32-sample linear-light motion blur and 7-level bloom pass.</p>
+<h3>Beat-locked voice and 3D plates</h3>
+<p>Local Rust Kokoro ONNX generates draft voiceover with word-level timings so titles, cards and cuts lock directly to spoken beats. Headless Blender renders feed 3D plates into the same finishing pipeline before H.264/AAC encoding.</p>`,
   },
-  {
-    id: 'polish',
-    title: 'Before and after',
-    sub: 'One card, four small corrections',
-    words: 'polish optical alignment radius'
-  }
+  octave: {
+    title: 'Octave',
+    meta: 'Swift · macOS · Whisper / Qwen / Claude',
+    html: `<p>A native macOS menu-bar voice dictation app built for speed and zero cloud lock-in. Audio transcribes locally and passes through either a warm local llama-server (Qwen 2.5 7B) or a warm Claude CLI / Gemini ACP worker for ~0.45s cleanup.</p>
+<h3>Built for everyday ergonomics</h3>
+<p>Includes a responsive floating HUD meter, custom technical vocabulary so domain terms transcribe cleanly, per-stage latency benchmarks, and local re-signing to keep macOS accessibility permissions intact across updates.</p>`,
+  },
+};
+
+export const OCTAVE_SPEECH_ENVELOPE: number[] = [
+  0.10, 0.22, 0.56, 0.84, 0.70, 0.42, 0.88, 0.96, 0.64, 0.30, 0.14, 0.08,
+  0.16, 0.48, 0.78, 0.92, 0.62, 0.50, 0.80, 0.68, 0.34, 0.18, 0.08, 0.08,
+  0.26, 0.66, 0.94, 0.74, 0.52, 0.82, 0.60, 0.28, 0.12, 0.08, 0.10, 0.08,
 ];
